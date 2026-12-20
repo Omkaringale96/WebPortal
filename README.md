@@ -104,4 +104,4 @@ marvellousFullStackPortal/
 
 ## Author
 
-- **Your Name** — Omkar Ingale
+— Omkar Ingale
