@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+ <head>
+     <title>
+         Marvellous FullStackPortal
+     </title>
+ </head>
+<body>
+<h1>Marvellous InfoSystems</h1>
+<h2> Batch Management Portal</h2>
+
+<hr>
+Batch ID :
+<input type = "text" id ="batchId">
+<br>    <br>
+
+Batch Name :
+<input type = "text" id ="batchName">
+<br>    <br>
+
+Batch Fees :
+<input type = "number" id ="batchFees">
+<br>    <br>
+
+<button onclick="addBatch()">Add Batch</button>
+<button onclick="getBatch()">Display Batch</button>
+<button onclick="addBatch()">Search Batch</button>
+<button onclick="updateBatch()">Update Batch</button>
+<button onclick="deleteBatch()">Delete Batch</button>
+<hr>
+
+<h3> Server Response</h3>
+<pre id = "output"></pre>
+
+<script>
+
+    const URL ="/batches";
+    //Creat ->POST
+     async function addBatch()
+    {
+        let batch = {
+            name:document.getElementById("batchName").value,
+            fees:Number(document.getElementById("batchFees").value)
+        };
+
+        let response = await fetch(URL,{
+            method :"POST",
+            headers :{
+                "Content-Type" : "application/json"
+            },
+            body : JSON.stringify(batch)
+        });
+        showResponse(response);
+    }
+
+    // READ -> GET
+    async function getBatches()
+    {
+        let response = await fetch(URL);
+        showResponse(response);
+    }
+
+    // READ ->GET
+    async function getBatch()
+    {
+        let id = document.getElementById("batchId").value;
+        let response = await fetch(URL +"/id/" + id);
+        showResponse(response);
+
+    }
+
+    // UPDATE -> PUT
+    async function updateBatch()
+    {
+        let id = document.getElementById("batchId").value;
+       let batch = {
+           name : document.getElementById("batchName").value,
+           fees : Number(document.getElementById("batchFees").value)
+       };
+        let response = await fetch(URL +"/id/" + id,{
+            method :"PUT",
+            headers :{
+                "Content-Type" : "application/json"
+            },
+            body : JSON.stringify(batch)
+        });
+        showResponse(response);
+    }
+
+    //Delete -> DELETE
+    async function deleteBatch()
+    {
+        let id = document.getElementById("batchId").value;
+
+        let response = await fetch(URL +"/id/" + id,{
+            method :"DELETE"
+        });
+        showResponse(response);
+
+    }
+
+    // Display the Server Response
+
+    async function showResponse(response)
+    {
+        let data = await response.text();
+        document.getElementById("output").textContent =
+            "status code :" +response.status+"\n\n"+data;
+    }
+
+</script>
+
+</body>
+</html>
+
